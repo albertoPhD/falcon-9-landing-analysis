@@ -1,0 +1,41 @@
+name: Falcon 9 evaluation
+on:
+  push:
+    branches: [main]
+    paths: ['benchmark.py', 'requirements.txt', '.github/workflows/evaluate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+      - name: Evaluate IBM launch data
+        run: |
+          python - <<'PY' | tee results.txt
+          from hashlib import sha256
+          from io import BytesIO
+          from urllib.request import urlopen
+          import pandas as pd
+          from benchmark import SOURCE, evaluate
+
+          with urlopen(SOURCE, timeout=45) as response:
+              data = response.read()
+          print('SHA256', sha256(data).hexdigest())
+          frame = pd.read_csv(BytesIO(data))
+          print('Launches', len(frame), 'classes', frame['Class'].value_counts().to_dict())
+          evaluate(frame)
+          PY
+          echo '### Falcon 9 evaluation' >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' results.txt >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
