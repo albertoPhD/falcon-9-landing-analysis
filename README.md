@@ -4,6 +4,29 @@
 
 [Original report (PDF)](Data%20Science%20and%20Machine%20Learning%20Capstone%20Project%20-%20Alberto%20L%C3%B3pez%20Garc%C3%ADa.pdf) · [Revised benchmark](benchmark.py) · [Offline tests](test_benchmark.py)
 
+## Results on 90 launches
+
+**The selected SVM identified all 12 successful landings in the holdout but missed four of six negative cases.** Counting correct predictions alone gives 14/18 (77.8%). Giving both classes equal weight lowers the score to **66.7% balanced accuracy**, compared with 50% for always predicting the majority class.
+
+| Actual outcome | Predicted 0 | Predicted 1 | Recall |
+| --- | ---: | ---: | ---: |
+| Class 0 | 2 | 4 | 33.3% |
+| Class 1 | 0 | 12 | 100% |
+
+### Model selection on the 72 training rows
+
+| Classifier | Mean balanced accuracy | Fold SD |
+| --- | ---: | ---: |
+| **RBF SVM** | **83.5%** | 9.9 pp |
+| Logistic regression | 81.5% | 11.1 pp |
+| Decision tree | 81.3% | 9.6 pp |
+| 5-nearest neighbors | 79.5% | 8.1 pp |
+| Majority baseline | 50.0% | 0.0 pp |
+
+The two-point lead over logistic regression is small relative to variation across folds. With only six negative examples in the holdout, one more correct negative would move balanced accuracy by 8.3 percentage points. The next check would be a chronological split with booster-level grouping to test generalization.
+
+[Verified run and dataset checksum](https://github.com/albertoPhD/IBM-Data-Science-and-Machine-Learning-Capstone-Project/actions/runs/52352936888) · [Repeat the evaluation](https://github.com/albertoPhD/IBM-Data-Science-and-Machine-Learning-Capstone-Project/actions/workflows/evaluate.yml)
+
 ## What changed after the IBM capstone
 
 The original coursework below documents the full analysis. In notebook 8, the scaler learned from all rows before the train/test split. That let information about the test set influence preprocessing. The original report preserves those historical results. Use the standalone benchmark for a fresh comparison.
