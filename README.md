@@ -25,7 +25,7 @@
 
 The two-point lead over logistic regression is small relative to variation across folds. With only six negative examples in the holdout, one more correct negative would move balanced accuracy by 8.3 percentage points. The next check would be a chronological split with booster-level grouping to test generalization.
 
-[Verified run and dataset checksum](https://github.com/albertoPhD/IBM-Data-Science-and-Machine-Learning-Capstone-Project/actions/runs/52352936888) · [Repeat the evaluation](https://github.com/albertoPhD/IBM-Data-Science-and-Machine-Learning-Capstone-Project/actions/workflows/evaluate.yml)
+[Verified run and dataset checksum](https://github.com/albertoPhD/falcon-9-landing-analysis/actions/runs/52352936888) · [Repeat the evaluation](https://github.com/albertoPhD/falcon-9-landing-analysis/actions/workflows/evaluate.yml)
 
 ## What changed after the IBM capstone
 
